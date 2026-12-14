@@ -1,0 +1,27 @@
+erDiagram
+  STORES ||--o{ PURCHASE_INVOICES : receives
+  SUPPLIERS ||--o{ PURCHASE_INVOICES : issues
+  SUPPLIERS ||--o{ SUPPLIER_PHONES : has
+  MEDICINES ||--o{ BATCHES : has
+  PURCHASE_INVOICES ||--|{ PURCHASE_LINES : contains
+  BATCHES ||--o{ PURCHASE_LINES : purchased_as
+  STORES ||--o{ STOCK : holds
+  BATCHES ||--o{ STOCK : stocked_as
+  STORES ||--o{ BILLS : creates
+  CUSTOMERS o|--o{ BILLS : makes
+  BILLS ||--o{ BILL_ITEMS : contains
+  BATCHES ||--o{ BILL_ITEMS : sold_as
+  BILLS ||--o{ H1_REGISTER : recorded_in
+  BATCHES ||--o{ H1_REGISTER : records
+  STORES { int store_id PK string code UK string city string opened_on }
+  SUPPLIERS { int supplier_id PK string name string gstin UK string city }
+  SUPPLIER_PHONES { int supplier_id PK string phone PK }
+  MEDICINES { int medicine_id PK string code UK string name string generic_name string schedule int pack_size int gst_pct }
+  BATCHES { int batch_id PK int medicine_id FK string batch_no string expiry_date int mrp }
+  PURCHASE_INVOICES { int invoice_id PK int supplier_id FK int store_id FK string invoice_no string invoice_date }
+  PURCHASE_LINES { int invoice_id PK int batch_id PK int qty int rate }
+  STOCK { int store_id PK int batch_id PK int qty }
+  CUSTOMERS { int customer_id PK string name string phone UK string city string joined_on }
+  BILLS { int bill_id PK int store_id FK int customer_id FK string bill_time string payment string prescription_ref }
+  BILL_ITEMS { int bill_id PK int batch_id PK int qty int unit_price }
+  H1_REGISTER { int entry_id PK int bill_id FK int batch_id FK int qty string prescription_ref string logged_at }
